@@ -43,13 +43,15 @@ func Parse(value string) (*command.CommandResult, error) {
 				break
 			}
 			tokenData := tokens[index]
-			if tokenData.GetType() == token.TokenTypeLiteral && len(overloadToken.LiteralValues) > 0 {
+			// Match literal values if specified
+			if tokenData.GetType() == token.KindLiteral && len(overloadToken.LiteralValues) > 0 {
 				ok := slices.Contains(overloadToken.LiteralValues, tokenData.GetRawValue())
 				if !ok {
 					flag = false
 					break
 				}
 			}
+			// Check if the token type matches and cast if necessary
 			if tokenData.GetType() != overloadToken.Token {
 				castedToken, err := token.Cast(&tokens, index, overloadToken.Token)
 				if err != nil {
@@ -59,6 +61,7 @@ func Parse(value string) (*command.CommandResult, error) {
 				}
 				tokens[index] = castedToken
 			}
+			// Custom Match
 			if overloadToken.Match != nil {
 				err := overloadToken.Match(tokens[index])
 				if err != nil {

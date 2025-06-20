@@ -1,6 +1,7 @@
 package command
 
 var Commands = map[string]Command{
+	"aimassist":       Aimassist,
 	"camerashake":     Camerashake,
 	"clear":           Clear,
 	"clearspawnpoint": Clearspawnpoint,

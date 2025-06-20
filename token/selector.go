@@ -23,8 +23,8 @@ var selectors = []string{
 	"@initiator",
 }
 
-func (s *SelectorToken) GetType() TokenType {
-	return TokenTypeSelector
+func (s *SelectorToken) GetType() TokenKind {
+	return KindSelector
 }
 
 func (s *SelectorToken) GetValue() any {

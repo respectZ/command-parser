@@ -1,19 +1,19 @@
 package token
 
-type TokenType string
+type TokenKind string
 
 const (
-	TokenTypeLiteral     TokenType = "LiteralToken"
-	TokenTypeBool        TokenType = "BoolToken"
-	TokenTypeNumber      TokenType = "NumberToken"
-	TokenTypeFloat       TokenType = "FloatToken"
-	TokenTypeSelector    TokenType = "SelectorToken"
-	TokenTypeMap         TokenType = "MapToken"
-	TokenTypeJson        TokenType = "JsonToken"
-	TokenTypeRawMessage  TokenType = "RawMessageToken"
-	TokenTypeLocalNumber TokenType = "LocalNumberToken"
-	TokenTypePosition    TokenType = "PositionToken"
+	KindLiteral     TokenKind = "LiteralToken"
+	KindBool        TokenKind = "BoolToken"
+	KindNumber      TokenKind = "NumberToken"
+	KindFloat       TokenKind = "FloatToken"
+	KindSelector    TokenKind = "SelectorToken"
+	KindMap         TokenKind = "MapToken"
+	KindJson        TokenKind = "JsonToken"
+	KindRawMessage  TokenKind = "RawMessageToken"
+	KindLocalNumber TokenKind = "LocalNumberToken"
 	// Commands stuff
-	TokenTypePositiveFloat   TokenType = "PositiveFloatToken"
-	TokenTypeNormalizedFloat TokenType = "NormalizedFloatToken"
+	KindPosition        TokenKind = "PositionToken"
+	KindPositiveFloat   TokenKind = "PositiveFloatToken"
+	KindNormalizedFloat TokenKind = "NormalizedFloatToken"
 )

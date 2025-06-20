@@ -9,22 +9,22 @@ var Clear = Command{
 		{
 			{
 				Name:     "player",
-				Token:    token.TokenTypeSelector,
+				Token:    token.KindSelector,
 				Optional: false,
 			},
 			{
 				Name:     "itemName",
-				Token:    token.TokenTypeLiteral,
+				Token:    token.KindLiteral,
 				Optional: true,
 			},
 			{
 				Name:     "data",
-				Token:    token.TokenTypeNumber,
+				Token:    token.KindNumber,
 				Optional: true,
 			},
 			{
 				Name:     "maxCount",
-				Token:    token.TokenTypeNumber,
+				Token:    token.KindNumber,
 				Optional: true,
 			},
 		},

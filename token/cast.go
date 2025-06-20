@@ -6,11 +6,11 @@ import (
 	"strconv"
 )
 
-func Cast(tokens *[]Token, index int, tokenType TokenType) (Token, error) {
+func Cast(tokens *[]Token, index int, kind TokenKind) (Token, error) {
 	current := (*tokens)[index]
-	switch tokenType {
+	switch kind {
 	// Position
-	case TokenTypePosition:
+	case KindPosition:
 		if index+2 >= len(*tokens) {
 			return nil, fmt.Errorf("not enough args for position")
 		}
@@ -22,11 +22,11 @@ func Cast(tokens *[]Token, index int, tokenType TokenType) (Token, error) {
 		}
 		return nil, err
 	// + Float
-	case TokenTypePositiveFloat:
+	case KindPositiveFloat:
 		switch current.GetType() {
-		case TokenTypeNumber:
+		case KindNumber:
 			fallthrough
-		case TokenTypeFloat:
+		case KindFloat:
 			tok := &PositiveFloatToken{
 				Start: current.GetStart(),
 			}
@@ -34,9 +34,9 @@ func Cast(tokens *[]Token, index int, tokenType TokenType) (Token, error) {
 			return tok, err
 		}
 	// Float
-	case TokenTypeFloat:
+	case KindFloat:
 		switch current.GetType() {
-		case TokenTypeNumber:
+		case KindNumber:
 			intValue, _ := strconv.Atoi(current.GetRawValue())
 			return &NumberToken{
 				Value:    intValue,
@@ -45,13 +45,13 @@ func Cast(tokens *[]Token, index int, tokenType TokenType) (Token, error) {
 			}, nil
 		}
 	}
-	return nil, fmt.Errorf("cannot cast token from %v to %v", current.GetType(), tokenType)
+	return nil, fmt.Errorf("cannot cast token from %v to %v", current.GetType(), kind)
 }
 
 func ToPosition(a, b, c Token) (*PositionToken, error) {
 	typeA, typeB, typeC := a.GetType(), b.GetType(), c.GetType()
-	flag := !some([]TokenType{typeA, typeB, typeC}, func(tokType TokenType) bool {
-		return tokType != TokenTypeNumber && tokType != TokenTypeFloat && tokType != TokenTypeLocalNumber
+	flag := !some([]TokenKind{typeA, typeB, typeC}, func(tokType TokenKind) bool {
+		return tokType != KindNumber && tokType != KindFloat && tokType != KindLocalNumber
 	})
 	if !flag {
 		return nil, fmt.Errorf("cannot cast to position")

@@ -9,7 +9,7 @@ var Camerashake = Command{
 		{
 			{
 				Name:     "action",
-				Token:    token.TokenTypeLiteral,
+				Token:    token.KindLiteral,
 				Optional: false,
 				LiteralValues: []string{
 					"add",
@@ -17,22 +17,22 @@ var Camerashake = Command{
 			},
 			{
 				Name:     "player",
-				Token:    token.TokenTypeSelector,
+				Token:    token.KindSelector,
 				Optional: false,
 			},
 			{
 				Name:     "intensity",
-				Token:    token.TokenTypeFloat,
+				Token:    token.KindFloat,
 				Optional: true,
 			},
 			{
 				Name:     "seconds",
-				Token:    token.TokenTypePositiveFloat,
+				Token:    token.KindPositiveFloat,
 				Optional: true,
 			},
 			{
 				Name:     "shakeType",
-				Token:    token.TokenTypeLiteral,
+				Token:    token.KindLiteral,
 				Optional: true,
 				LiteralValues: []string{
 					"positional",
@@ -44,7 +44,7 @@ var Camerashake = Command{
 		{
 			{
 				Name:     "action",
-				Token:    token.TokenTypeLiteral,
+				Token:    token.KindLiteral,
 				Optional: false,
 				LiteralValues: []string{
 					"stop",
@@ -52,7 +52,7 @@ var Camerashake = Command{
 			},
 			{
 				Name:     "player",
-				Token:    token.TokenTypeSelector,
+				Token:    token.KindSelector,
 				Optional: true,
 			},
 		},

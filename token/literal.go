@@ -5,8 +5,8 @@ type LiteralToken struct {
 	Start uint32 `json:"start"`
 }
 
-func (l *LiteralToken) GetType() TokenType {
-	return TokenTypeLiteral
+func (l *LiteralToken) GetType() TokenKind {
+	return KindLiteral
 }
 
 func (l *LiteralToken) GetValue() any {

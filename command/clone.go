@@ -9,23 +9,23 @@ var Clone = Command{
 		{
 			{
 				Name:     "begin",
-				Token:    token.TokenTypePosition,
+				Token:    token.KindPosition,
 				Optional: false,
 			},
 			{
 				Name:     "end",
-				Token:    token.TokenTypePosition,
+				Token:    token.KindPosition,
 				Optional: false,
 			},
 			{
 				Name:     "destination",
-				Token:    token.TokenTypePosition,
+				Token:    token.KindPosition,
 				Optional: false,
 			},
 			{
 
 				Name:     "maskMode",
-				Token:    token.TokenTypeLiteral,
+				Token:    token.KindLiteral,
 				Optional: true,
 				LiteralValues: []string{
 					"replace",
@@ -33,7 +33,7 @@ var Clone = Command{
 				},
 			}, {
 				Name:     "cloneMode",
-				Token:    token.TokenTypeLiteral,
+				Token:    token.KindLiteral,
 				Optional: true,
 				LiteralValues: []string{
 					"normal",
@@ -46,22 +46,22 @@ var Clone = Command{
 		{
 			{
 				Name:     "begin",
-				Token:    token.TokenTypePosition,
+				Token:    token.KindPosition,
 				Optional: false,
 			},
 			{
 				Name:     "end",
-				Token:    token.TokenTypePosition,
+				Token:    token.KindPosition,
 				Optional: false,
 			},
 			{
 				Name:     "destination",
-				Token:    token.TokenTypePosition,
+				Token:    token.KindPosition,
 				Optional: false,
 			},
 			{
 				Name:     "maskMode",
-				Token:    token.TokenTypeLiteral,
+				Token:    token.KindLiteral,
 				Optional: false,
 				LiteralValues: []string{
 					"replace",
@@ -70,7 +70,7 @@ var Clone = Command{
 			},
 			{
 				Name:     "cloneMode",
-				Token:    token.TokenTypeLiteral,
+				Token:    token.KindLiteral,
 				Optional: false,
 				LiteralValues: []string{
 					"normal",
@@ -80,12 +80,12 @@ var Clone = Command{
 			},
 			{
 				Name:     "tileName",
-				Token:    token.TokenTypeLiteral,
+				Token:    token.KindLiteral,
 				Optional: false,
 			},
 			{
 				Name:     "blockStates",
-				Token:    token.TokenTypeMap,
+				Token:    token.KindMap,
 				Optional: true,
 			},
 		},

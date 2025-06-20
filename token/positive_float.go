@@ -11,8 +11,8 @@ type PositiveFloatToken struct {
 	Start    uint32  `json:"start"`
 }
 
-func (p *PositiveFloatToken) GetType() TokenType {
-	return TokenTypePositiveFloat
+func (p *PositiveFloatToken) GetType() TokenKind {
+	return KindPositiveFloat
 }
 
 func (p *PositiveFloatToken) GetValue() any {

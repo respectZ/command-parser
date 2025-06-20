@@ -7,7 +7,7 @@ var Tp = Command{
 		{
 			{
 				Name:     "position",
-				Token:    token.TokenTypePosition,
+				Token:    token.KindPosition,
 				Optional: false,
 			},
 		},

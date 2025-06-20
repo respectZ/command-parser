@@ -16,8 +16,8 @@ type MapToken struct {
 
 var re = regexp.MustCompile(`([^=,\[\]]+)=([^,\[\]]+)?`)
 
-func (m *MapToken) GetType() TokenType {
-	return TokenTypeMap
+func (m *MapToken) GetType() TokenKind {
+	return KindMap
 }
 
 func (m *MapToken) GetValue() any {

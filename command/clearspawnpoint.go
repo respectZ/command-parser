@@ -9,7 +9,7 @@ var Clearspawnpoint = Command{
 		{
 			{
 				Name:     "player",
-				Token:    token.TokenTypeSelector,
+				Token:    token.KindSelector,
 				Optional: true,
 			},
 		},

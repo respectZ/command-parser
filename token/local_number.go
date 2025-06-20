@@ -14,8 +14,8 @@ type LocalNumberToken struct {
 	Start      uint32  `json:"start"`
 }
 
-func (l *LocalNumberToken) GetType() TokenType {
-	return TokenTypeLocalNumber
+func (l *LocalNumberToken) GetType() TokenKind {
+	return KindLocalNumber
 }
 
 func (l *LocalNumberToken) GetValue() any {

@@ -11,8 +11,8 @@ type NormalizedFloatToken struct {
 	Start    uint32  `json:"start"`
 }
 
-func (n *NormalizedFloatToken) GetType() TokenType {
-	return TokenTypeNormalizedFloat
+func (n *NormalizedFloatToken) GetType() TokenKind {
+	return KindNormalizedFloat
 }
 
 func (n *NormalizedFloatToken) GetValue() any {

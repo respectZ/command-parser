@@ -8,7 +8,7 @@ type Command struct {
 
 type CommandOverload struct {
 	Name          string                      `json:"name"`
-	Token         token.TokenType             `json:"token"`
+	Token         token.TokenKind             `json:"token"`
 	Optional      bool                        `json:"optional"`
 	LiteralValues []string                    `json:"-"`
 	Match         func(tok token.Token) error `json:"-"`

@@ -21,8 +21,8 @@ var rawMessageKeys = []string{
 	"with",
 }
 
-func (r *RawMessageToken) GetType() TokenType {
-	return TokenTypeRawMessage
+func (r *RawMessageToken) GetType() TokenKind {
+	return KindRawMessage
 }
 
 func (r *RawMessageToken) GetValue() any {
