@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"fmt"
 
-	"github.com/rockide/command_parser/types"
+	"github.com/respectZ/command-parser/types"
 )
 
 type RawMessageToken struct {

@@ -3,7 +3,7 @@ package lexer
 import (
 	"regexp"
 
-	"github.com/rockide/command_parser/token"
+	"github.com/respectZ/command-parser/token"
 )
 
 func CreateLocalNumbers(input string) ([]*token.LocalNumberToken, error) {

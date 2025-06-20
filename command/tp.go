@@ -1,6 +1,6 @@
 package command
 
-import "github.com/rockide/command_parser/token"
+import "github.com/respectZ/command-parser/token"
 
 var Tp = Command{
 	Overloads: [][]CommandOverload{

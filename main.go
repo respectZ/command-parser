@@ -7,8 +7,8 @@ import (
 	"log"
 	"net/http"
 
-	"github.com/rockide/command_parser/lexer"
-	"github.com/rockide/command_parser/parser"
+	"github.com/respectZ/command-parser/lexer"
+	"github.com/respectZ/command-parser/parser"
 )
 
 func main() {

@@ -5,7 +5,7 @@ import (
 	"log"
 	"strings"
 
-	"github.com/rockide/command_parser/token"
+	"github.com/respectZ/command-parser/token"
 )
 
 func Tokenize(input string) ([]token.Token, error) {

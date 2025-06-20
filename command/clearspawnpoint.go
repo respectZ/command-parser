@@ -1,7 +1,7 @@
 package command
 
 import (
-	"github.com/rockide/command_parser/token"
+	"github.com/respectZ/command-parser/token"
 )
 
 var Clearspawnpoint = Command{

@@ -4,9 +4,9 @@ import (
 	"fmt"
 	"slices"
 
-	"github.com/rockide/command_parser/command"
-	"github.com/rockide/command_parser/lexer"
-	"github.com/rockide/command_parser/token"
+	"github.com/respectZ/command-parser/command"
+	"github.com/respectZ/command-parser/lexer"
+	"github.com/respectZ/command-parser/token"
 )
 
 func Parse(value string) (*command.CommandResult, error) {
@@ -51,7 +51,7 @@ func Parse(value string) (*command.CommandResult, error) {
 				}
 			}
 			if tokenData.GetType() != overloadToken.Token {
-				castedToken, err := castToken(&tokens, index, overloadToken.Token)
+				castedToken, err := token.Cast(&tokens, index, overloadToken.Token)
 				if err != nil {
 					resultError = err
 					flag = false
