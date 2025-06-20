@@ -46,7 +46,7 @@ func (l *LocalNumberToken) SetValue(input string) error {
 			return fmt.Errorf("not a valid local number")
 		}
 	}
-	annotation, offsetStr := matches[0][2], matches[0][3]
+	annotation, offsetStr := matches[0][1], matches[0][2]
 	offset, _ := strconv.ParseFloat(offsetStr, 64)
 	l.Annotation = annotation
 	l.Offset = offset
