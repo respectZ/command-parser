@@ -5,27 +5,29 @@ import (
 )
 
 var Clear = Command{
-	Overloads: [][]CommandOverload{
+	Overloads: []CommandOverload{
 		{
-			{
-				Name:     "player",
-				Token:    token.KindSelector,
-				Optional: false,
-			},
-			{
-				Name:     "itemName",
-				Token:    token.KindLiteral,
-				Optional: true,
-			},
-			{
-				Name:     "data",
-				Token:    token.KindNumber,
-				Optional: true,
-			},
-			{
-				Name:     "maxCount",
-				Token:    token.KindNumber,
-				Optional: true,
+			Parameters: []CommandOverloadParameter{
+				{
+					Name:      "player",
+					TokenKind: token.KindSelector,
+					Optional:  false,
+				},
+				{
+					Name:      "itemName",
+					TokenKind: token.KindLiteral,
+					Optional:  true,
+				},
+				{
+					Name:      "data",
+					TokenKind: token.KindNumber,
+					Optional:  true,
+				},
+				{
+					Name:      "maxCount",
+					TokenKind: token.KindNumber,
+					Optional:  true,
+				},
 			},
 		},
 	},

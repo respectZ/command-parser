@@ -5,12 +5,14 @@ import (
 )
 
 var Clearspawnpoint = Command{
-	Overloads: [][]CommandOverload{
+	Overloads: []CommandOverload{
 		{
-			{
-				Name:     "player",
-				Token:    token.KindSelector,
-				Optional: true,
+			Parameters: []CommandOverloadParameter{
+				{
+					Name:      "player",
+					TokenKind: token.KindSelector,
+					Optional:  true,
+				},
 			},
 		},
 	},

@@ -11,7 +11,7 @@ import (
 
 func Parse(value string) (*command.CommandResult, error) {
 	result := &command.CommandResult{
-		Overloads: [][]command.CommandOverload{},
+		Overloads: []command.CommandOverload{},
 	}
 	tokens, err := lexer.Tokenize(value)
 	if err != nil {
@@ -31,10 +31,10 @@ func Parse(value string) (*command.CommandResult, error) {
 
 	for _, overload := range commandData.Overloads {
 		flag := true
-		for index, overloadToken := range overload {
+		for index, parameter := range overload.Parameters {
 			// Check if the rest is optional
 			if index >= len(tokens) {
-				if !overloadToken.Optional {
+				if !parameter.Optional {
 					resultError = fmt.Errorf("incomplete command")
 					break
 				}
@@ -44,16 +44,16 @@ func Parse(value string) (*command.CommandResult, error) {
 			}
 			tokenData := tokens[index]
 			// Match literal values if specified
-			if tokenData.GetType() == token.KindLiteral && len(overloadToken.LiteralValues) > 0 {
-				ok := slices.Contains(overloadToken.LiteralValues, tokenData.GetRawValue())
+			if tokenData.GetType() == token.KindLiteral && len(parameter.LiteralValues) > 0 {
+				ok := slices.Contains(parameter.LiteralValues, tokenData.GetRawValue())
 				if !ok {
 					flag = false
 					break
 				}
 			}
 			// Check if the token type matches and cast if necessary
-			if tokenData.GetType() != overloadToken.Token {
-				castedToken, err := token.Cast(&tokens, index, overloadToken.Token)
+			if tokenData.GetType() != parameter.TokenKind {
+				castedToken, err := token.Cast(&tokens, index, parameter.TokenKind)
 				if err != nil {
 					resultError = err
 					flag = false
@@ -62,8 +62,8 @@ func Parse(value string) (*command.CommandResult, error) {
 				tokens[index] = castedToken
 			}
 			// Custom Match
-			if overloadToken.Match != nil {
-				err := overloadToken.Match(tokens[index])
+			if parameter.Match != nil {
+				err := parameter.Match(tokens[index])
 				if err != nil {
 					resultError = err
 					flag = false
@@ -72,11 +72,11 @@ func Parse(value string) (*command.CommandResult, error) {
 			}
 		}
 		// Exceed
-		if len(tokens) > len(overload) {
+		if len(tokens) > len(overload.Parameters) {
 			continue
 		}
 		// Exact
-		if len(tokens) == len(overload) {
+		if len(tokens) == len(overload.Parameters) {
 			matchOverload = true
 		}
 		if flag {

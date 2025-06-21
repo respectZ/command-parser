@@ -5,88 +5,91 @@ import (
 )
 
 var Clone = Command{
-	Overloads: [][]CommandOverload{
+	Overloads: []CommandOverload{
 		{
-			{
-				Name:     "begin",
-				Token:    token.KindPosition,
-				Optional: false,
-			},
-			{
-				Name:     "end",
-				Token:    token.KindPosition,
-				Optional: false,
-			},
-			{
-				Name:     "destination",
-				Token:    token.KindPosition,
-				Optional: false,
-			},
-			{
-
-				Name:     "maskMode",
-				Token:    token.KindLiteral,
-				Optional: true,
-				LiteralValues: []string{
-					"replace",
-					"masked",
+			Parameters: []CommandOverloadParameter{
+				{
+					Name:      "begin",
+					TokenKind: token.KindPosition,
+					Optional:  false,
 				},
-			}, {
-				Name:     "cloneMode",
-				Token:    token.KindLiteral,
-				Optional: true,
-				LiteralValues: []string{
-					"normal",
-					"force",
-					"move",
+				{
+					Name:      "end",
+					TokenKind: token.KindPosition,
+					Optional:  false,
+				},
+				{
+					Name:      "destination",
+					TokenKind: token.KindPosition,
+					Optional:  false,
+				},
+				{
+
+					Name:      "maskMode",
+					TokenKind: token.KindLiteral,
+					Optional:  true,
+					LiteralValues: []string{
+						"replace",
+						"masked",
+					},
+				}, {
+					Name:      "cloneMode",
+					TokenKind: token.KindLiteral,
+					Optional:  true,
+					LiteralValues: []string{
+						"normal",
+						"force",
+						"move",
+					},
 				},
 			},
 		},
-
 		{
-			{
-				Name:     "begin",
-				Token:    token.KindPosition,
-				Optional: false,
-			},
-			{
-				Name:     "end",
-				Token:    token.KindPosition,
-				Optional: false,
-			},
-			{
-				Name:     "destination",
-				Token:    token.KindPosition,
-				Optional: false,
-			},
-			{
-				Name:     "maskMode",
-				Token:    token.KindLiteral,
-				Optional: false,
-				LiteralValues: []string{
-					"replace",
-					"masked",
+			Parameters: []CommandOverloadParameter{
+				{
+					Name:      "begin",
+					TokenKind: token.KindPosition,
+					Optional:  false,
 				},
-			},
-			{
-				Name:     "cloneMode",
-				Token:    token.KindLiteral,
-				Optional: false,
-				LiteralValues: []string{
-					"normal",
-					"force",
-					"move",
+				{
+					Name:      "end",
+					TokenKind: token.KindPosition,
+					Optional:  false,
 				},
-			},
-			{
-				Name:     "tileName",
-				Token:    token.KindLiteral,
-				Optional: false,
-			},
-			{
-				Name:     "blockStates",
-				Token:    token.KindMap,
-				Optional: true,
+				{
+					Name:      "destination",
+					TokenKind: token.KindPosition,
+					Optional:  false,
+				},
+				{
+					Name:      "maskMode",
+					TokenKind: token.KindLiteral,
+					Optional:  false,
+					LiteralValues: []string{
+						"replace",
+						"masked",
+					},
+				},
+				{
+					Name:      "cloneMode",
+					TokenKind: token.KindLiteral,
+					Optional:  false,
+					LiteralValues: []string{
+						"normal",
+						"force",
+						"move",
+					},
+				},
+				{
+					Name:      "tileName",
+					TokenKind: token.KindLiteral,
+					Optional:  false,
+				},
+				{
+					Name:      "blockStates",
+					TokenKind: token.KindMap,
+					Optional:  true,
+				},
 			},
 		},
 	},

@@ -3,12 +3,14 @@ package command
 import "github.com/respectZ/command-parser/token"
 
 var Tp = Command{
-	Overloads: [][]CommandOverload{
+	Overloads: []CommandOverload{
 		{
-			{
-				Name:     "position",
-				Token:    token.KindPosition,
-				Optional: false,
+			Parameters: []CommandOverloadParameter{
+				{
+					Name:      "position",
+					TokenKind: token.KindPosition,
+					Optional:  false,
+				},
 			},
 		},
 	},
