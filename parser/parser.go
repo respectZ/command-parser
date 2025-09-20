@@ -14,6 +14,9 @@ func Parse(value string) (*command.CommandResult, error) {
 		Overloads: []command.CommandOverload{},
 	}
 	tokens, err := lexer.Tokenize(value)
+	if len(tokens) == 0 {
+		return nil, fmt.Errorf("no tokens found")
+	}
 	if err != nil {
 		result.Tokens = tokens
 		return result, err
