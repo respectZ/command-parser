@@ -37,9 +37,9 @@ func Cast(tokens *[]Token, index int, kind TokenKind) (Token, error) {
 	case KindFloat:
 		switch current.GetType() {
 		case KindNumber:
-			intValue, _ := strconv.Atoi(current.GetRawValue())
-			return &NumberToken{
-				Value:    intValue,
+			floatValue, _ := strconv.ParseFloat(current.GetRawValue(), 64)
+			return &FloatToken{
+				Value:    floatValue,
 				RawValue: current.GetRawValue(),
 				Start:    current.GetStart(),
 			}, nil
