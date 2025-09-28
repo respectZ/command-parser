@@ -40,7 +40,7 @@ func handleLexer(w http.ResponseWriter, req *http.Request) {
 	response.Success = true
 	response.Result = tokens
 	for _, to := range tokens {
-		fmt.Printf("val %+v, type: %v\n", to, to.GetType())
+		fmt.Printf("val %+v, type: %v\n", to, to.GetKind())
 	}
 	encoder.Encode(response)
 }

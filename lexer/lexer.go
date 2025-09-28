@@ -2,7 +2,6 @@ package lexer
 
 import (
 	"fmt"
-	"log"
 	"strings"
 
 	"github.com/respectZ/command-parser/token"
@@ -11,7 +10,6 @@ import (
 func Tokenize(input string) ([]token.Token, error) {
 	var result []token.Token
 	tokens := split(input)
-	log.Printf("Tokens: %+v\n", tokens)
 	for index := range tokens {
 		tok := tokens[index]
 		guess := classifyToken(tok)
@@ -39,6 +37,10 @@ func Tokenize(input string) ([]token.Token, error) {
 
 		// Set value
 		if err := guess.SetValue(tok.Value); err != nil {
+			result = append(result, &token.StringToken{
+				Value: tok.Value,
+				Start: tok.Start,
+			})
 			return result, err
 		}
 
@@ -100,7 +102,7 @@ func classifyToken(tok Token) token.Token {
 			Start: start,
 		}
 	default:
-		return &token.LiteralToken{
+		return &token.StringToken{
 			Start: start,
 		}
 	}
@@ -115,39 +117,38 @@ var pairs = map[rune]rune{
 func split(input string) []Token {
 	var tokens []Token
 	var currentToken string
-	var pair rune
-	var pairCounter uint8
-	pair = 0
+	pairStack := []rune{}
+
 	for i, char := range input {
-		if char == ' ' && pair == 0 {
+		if char == ' ' && len(pairStack) == 0 {
 			if currentToken != "" {
 				tokens = append(tokens, Token{Value: currentToken, Start: uint32(i - len(currentToken))})
 				currentToken = ""
 			}
 		} else {
 			currentToken += string(char)
-			if pair != 0 && pair == char {
-				pairCounter++
-			}
-			if pairs[pair] == char {
-				pairCounter--
-				if pairCounter == 0 {
-					pair = 0
-					pairCounter = 0
-					tokens = append(tokens, Token{Value: currentToken, Start: uint32(i - len(currentToken) + 1)})
-					currentToken = ""
-				}
-			} else if pair == 0 && len(currentToken) == 1 {
-				for k := range pairs {
-					if k == char {
-						pair = char
-						pairCounter = 1
-						break
+
+			// Check if this character closes the current pair
+			if len(pairStack) > 0 {
+				pair := pairs[pairStack[len(pairStack)-1]]
+				if char == pair {
+					pairStack = pairStack[:len(pairStack)-1] // pop from stack
+					if len(pairStack) == 0 {
+						// All pairs are closed, emit token
+						tokens = append(tokens, Token{Value: currentToken, Start: uint32(i - len(currentToken) + 1)})
+						currentToken = ""
 					}
+					continue
 				}
+			}
+
+			// Check if this character opens a new pair
+			if _, ok := pairs[char]; ok {
+				pairStack = append(pairStack, char) // push to stack
 			}
 		}
 	}
+
 	if currentToken != "" {
 		tokens = append(tokens, Token{Value: currentToken, Start: uint32(len(input) - len(currentToken))})
 	}

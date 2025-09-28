@@ -11,7 +11,7 @@ type FloatToken struct {
 	Start    uint32  `json:"start"`
 }
 
-func (f *FloatToken) GetType() TokenKind {
+func (f *FloatToken) GetKind() TokenKind {
 	return KindFloat
 }
 

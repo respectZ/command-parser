@@ -5,6 +5,7 @@ import (
 )
 
 var Clone = Command{
+	Description: "Clones blocks from one region to another.",
 	Overloads: []CommandOverload{
 		{
 			Parameters: []CommandOverloadParameter{
@@ -26,7 +27,7 @@ var Clone = Command{
 				{
 
 					Name:      "maskMode",
-					TokenKind: token.KindLiteral,
+					TokenKind: token.KindString,
 					Optional:  true,
 					LiteralValues: []string{
 						"replace",
@@ -34,7 +35,7 @@ var Clone = Command{
 					},
 				}, {
 					Name:      "cloneMode",
-					TokenKind: token.KindLiteral,
+					TokenKind: token.KindString,
 					Optional:  true,
 					LiteralValues: []string{
 						"normal",
@@ -63,7 +64,7 @@ var Clone = Command{
 				},
 				{
 					Name:      "maskMode",
-					TokenKind: token.KindLiteral,
+					TokenKind: token.KindString,
 					Optional:  false,
 					LiteralValues: []string{
 						"replace",
@@ -72,7 +73,7 @@ var Clone = Command{
 				},
 				{
 					Name:      "cloneMode",
-					TokenKind: token.KindLiteral,
+					TokenKind: token.KindString,
 					Optional:  false,
 					LiteralValues: []string{
 						"normal",
@@ -82,13 +83,15 @@ var Clone = Command{
 				},
 				{
 					Name:      "tileName",
-					TokenKind: token.KindLiteral,
+					TokenKind: token.KindString,
 					Optional:  false,
+					Tags:      []string{TagItemId},
 				},
 				{
 					Name:      "blockStates",
 					TokenKind: token.KindMap,
 					Optional:  true,
+					Tags:      []string{TagBlockState},
 				},
 			},
 		},

@@ -1,7 +1,7 @@
 package token
 
 type Token interface {
-	GetType() TokenKind
+	GetKind() TokenKind
 	GetValue() any
 	GetRawValue() string
 	GetStart() uint32

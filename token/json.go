@@ -11,7 +11,7 @@ type JsonToken struct {
 	Start    uint32         `json:"start"`
 }
 
-func (j *JsonToken) GetType() TokenKind {
+func (j *JsonToken) GetKind() TokenKind {
 	return KindJson
 }
 

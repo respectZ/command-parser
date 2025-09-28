@@ -5,6 +5,7 @@ import (
 )
 
 var Clearspawnpoint = Command{
+	Description: "Removes the spawn point for a player.",
 	Overloads: []CommandOverload{
 		{
 			Parameters: []CommandOverloadParameter{

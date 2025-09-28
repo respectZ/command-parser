@@ -1,12 +1,11 @@
 package command
 
 import (
-	"fmt"
-
 	"github.com/respectZ/command-parser/token"
 )
 
 var Aimassist = Command{
+	Description: "Enable Aim Assist",
 	Overloads: []CommandOverload{
 		{
 			Parameters: []CommandOverloadParameter{
@@ -17,7 +16,7 @@ var Aimassist = Command{
 				},
 				{
 					Name:      "set",
-					TokenKind: token.KindLiteral,
+					TokenKind: token.KindString,
 					Optional:  false,
 					LiteralValues: []string{
 						"set",
@@ -27,56 +26,35 @@ var Aimassist = Command{
 					Name:      "x angle",
 					TokenKind: token.KindFloat,
 					Optional:  true,
-					Match: func(tok token.Token) error {
-						// 10 to 90
-						value := tok.GetValue().(float64)
-						if value < 10 || value > 90 {
-							return fmt.Errorf("x angle must be between 10 and 90, got %f", value)
-						}
-						return nil
-					},
+					Range:     rangeMinMax(10, 90),
 				},
 				{
 					Name:      "y angle",
 					TokenKind: token.KindFloat,
 					Optional:  true,
-					Match: func(tok token.Token) error {
-						value := tok.GetValue().(float64)
-						// 10 to 90
-						if value < 10 || value > 90 {
-							return fmt.Errorf("y angle must be between 10 and 90, got %f", value)
-						}
-						return nil
-					},
+					Range:     rangeMinMax(10, 90),
 				},
 				{
 					Name:      "max distance",
 					TokenKind: token.KindFloat,
 					Optional:  true,
-					Match: func(tok token.Token) error {
-						value := tok.GetValue().(float64)
-						// 1 to 16
-						if value < 1 || value > 16 {
-							return fmt.Errorf("max distance must be between 1 and 16, got %f", value)
-						}
-						return nil
-					},
+					Range:     rangeMinMax(1, 16),
 				},
 				{
 					Name:      "target mode",
-					TokenKind: token.KindLiteral,
+					TokenKind: token.KindString,
 					Optional:  true,
 					LiteralValues: []string{
 						"angle",
 						"distance",
 					},
 				},
-				// TODO: Aimassist preset
-				// {
-				// 	Name:     "preset id",
-				// 	Token:    token.TokenTypeID,
-				// 	Optional: true,
-				// },
+				{
+					Name:      "preset id",
+					TokenKind: token.KindString,
+					Optional:  true,
+					Tags:      []string{TagAimAssistPreset},
+				},
 			},
 		},
 		{
@@ -88,7 +66,7 @@ var Aimassist = Command{
 				},
 				{
 					Name:      "clear",
-					TokenKind: token.KindLiteral,
+					TokenKind: token.KindString,
 					Optional:  false,
 					LiteralValues: []string{
 						"clear",

@@ -1,0 +1,18 @@
+package vanilla
+
+var EquipmentSlot = []string{
+	"slot.armor",
+	"slot.armor.body",
+	"slot.armor.chest",
+	"slot.armor.feet",
+	"slot.armor.head",
+	"slot.armor.legs",
+	"slot.chest",
+	"slot.enderchest",
+	"slot.equippable",
+	"slot.hotbar",
+	"slot.inventory",
+	"slot.saddle",
+	"slot.weapon.mainhand",
+	"slot.weapon.offhand",
+}

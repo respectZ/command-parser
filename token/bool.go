@@ -10,7 +10,7 @@ type BoolToken struct {
 	Start uint32 `json:"start"`
 }
 
-func (b *BoolToken) GetType() TokenKind {
+func (b *BoolToken) GetKind() TokenKind {
 	return KindBool
 }
 

@@ -1,4 +1,4 @@
-package data
+package vanilla
 
 var Ease = []string{
 	"linear",

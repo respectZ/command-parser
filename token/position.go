@@ -12,7 +12,7 @@ type Vector3Position struct {
 	Z *LocalNumberToken `json:"z"`
 }
 
-func (p *PositionToken) GetType() TokenKind {
+func (p *PositionToken) GetKind() TokenKind {
 	return KindPosition
 }
 

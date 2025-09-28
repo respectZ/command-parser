@@ -2,7 +2,6 @@ package token
 
 import (
 	"fmt"
-	"log"
 	"regexp"
 	"strconv"
 )
@@ -14,7 +13,7 @@ type LocalNumberToken struct {
 	Start      uint32  `json:"start"`
 }
 
-func (l *LocalNumberToken) GetType() TokenKind {
+func (l *LocalNumberToken) GetKind() TokenKind {
 	return KindLocalNumber
 }
 
@@ -36,7 +35,6 @@ func (l *LocalNumberToken) SetValue(input string) error {
 	}
 	re := regexp.MustCompile(`^([~\^])(-?(\d+)?(\.\d+)?)?$|^(-?\d+(\.\d+)?)$`)
 	matches := re.FindAllStringSubmatch(input, -1)
-	log.Println(matches, len(matches))
 	if len(matches) == 0 {
 		return fmt.Errorf("not a valid local number")
 	}

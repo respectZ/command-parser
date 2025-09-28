@@ -5,12 +5,13 @@ import (
 )
 
 var Camerashake = Command{
+	Description: "Applies shaking to the players' camera with a specified intensity and duration.",
 	Overloads: []CommandOverload{
 		{
 			Parameters: []CommandOverloadParameter{
 				{
 					Name:      "action",
-					TokenKind: token.KindLiteral,
+					TokenKind: token.KindString,
 					Optional:  false,
 					LiteralValues: []string{
 						"add",
@@ -28,12 +29,14 @@ var Camerashake = Command{
 				},
 				{
 					Name:      "seconds",
-					TokenKind: token.KindPositiveFloat,
+					TokenKind: token.KindFloat,
 					Optional:  true,
+					Range:     rangeMin(0),
+					Matcher:   positiveFloat,
 				},
 				{
 					Name:      "shakeType",
-					TokenKind: token.KindLiteral,
+					TokenKind: token.KindString,
 					Optional:  true,
 					LiteralValues: []string{
 						"positional",
@@ -46,7 +49,7 @@ var Camerashake = Command{
 			Parameters: []CommandOverloadParameter{
 				{
 					Name:      "action",
-					TokenKind: token.KindLiteral,
+					TokenKind: token.KindString,
 					Optional:  false,
 					LiteralValues: []string{
 						"stop",

@@ -8,7 +8,7 @@ type NumberToken struct {
 	Start    uint32 `json:"start"`
 }
 
-func (n *NumberToken) GetType() TokenKind {
+func (n *NumberToken) GetKind() TokenKind {
 	return KindNumber
 }
 

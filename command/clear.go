@@ -5,6 +5,7 @@ import (
 )
 
 var Clear = Command{
+	Description: "Clears items from player inventory.",
 	Overloads: []CommandOverload{
 		{
 			Parameters: []CommandOverloadParameter{
@@ -15,8 +16,9 @@ var Clear = Command{
 				},
 				{
 					Name:      "itemName",
-					TokenKind: token.KindLiteral,
+					TokenKind: token.KindString,
 					Optional:  true,
+					Tags:      []string{TagItemId},
 				},
 				{
 					Name:      "data",
